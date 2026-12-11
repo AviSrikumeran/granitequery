@@ -200,7 +200,7 @@ svg text{font-family:Arial,Helvetica,sans-serif;pointer-events:none}
     <div class="workspace-topline"><span>In browser BM25 · k1 = 1.5 · b = 0.75</span><span>Top 10</span></div>
     <div class="rs-pad">
       <div class="rs-chips" id="chips"></div>
-      <div class="rs-search"><textarea id="q" aria-label="Search query" placeholder="A baker makes 24 muffins and packs them in boxes of 4. How many boxes does she fill?"></textarea><button id="go" type="button">Search</button></div>
+      <div class="rs-search"><textarea id="q" aria-label="Search query"></textarea><button id="go" type="button">Search</button></div>
       <div class="rs-demo-head"><div class="rs-score" id="demoScore"></div><div class="segmented" role="group" aria-label="Stop words" id="stopSeg"><button type="button" aria-pressed="true" data-stop="0">Keep stop words</button><button type="button" aria-pressed="false" data-stop="1">Remove stop words</button></div></div>
       <div id="hits"></div>
     </div>
@@ -439,9 +439,18 @@ function search(q) {
 }
 const q = $("q"); $("go").onclick = () => search(q.value);
 q.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); search(q.value); } });
-D.example_queries.slice(0, 6).forEach(ex => { const b = h("button", null, ex, $("chips")); b.type = "button"; b.title = ex; b.onclick = () => { q.value = ex; search(ex); }; });
+const exampleQueries = [
+  "A baker makes 24 muffins and packs them in boxes of 4. How many boxes does she fill?",
+  ...D.example_queries.slice(0, 6),
+];
+exampleQueries.forEach(ex => {
+  const b = h("button", null, ex, $("chips"));
+  b.type = "button";
+  b.title = ex;
+  b.onclick = () => { q.value = ex; search(ex); };
+});
 $("stopSeg").querySelectorAll("button").forEach(b => b.onclick = () => { useStop = +b.dataset.stop; $("stopSeg").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); search(q.value); });
-q.value = D.example_queries[0]; search(q.value);
+q.value = "";
 })();
 </script>
 </body></html>
